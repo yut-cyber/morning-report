@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8442E'/%3E%3Crect x='14' y='16' width='36' height='6' fill='%23fff'/%3E%3Crect x='14' y='29' width='36' height='4' fill='%23fff'/%3E%3Crect x='14' y='38' width='24' height='4' fill='%23fff'/%3E%3Crect x='14' y='47' width='30' height='4' fill='%23fff'/%3E%3C/svg%3E">
+<title>AI 每日早报 · 2026-12-15</title>
+<style>
+:root {
+  --ink: #2B2A27;
+  --ink-soft: #55534E;
+  --muted: #8A867E;
+  --paper: #FFFFFF;
+  --bg: #F7F6F3;
+  --line: #E6E2DA;
+  --accent: #8A6A4F;
+  --accent-soft: #F2EDE7;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+/* ===== 头部 ===== */
+.masthead { background: var(--paper); border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+.masthead-top { height: 3px; background: var(--accent); opacity: .45; }
+.masthead-inner { display:flex; justify-content:space-between; align-items:flex-end; padding-top: 56px; padding-bottom: 40px; gap: 40px; flex-wrap: wrap; }
+.kicker { display:inline-flex; align-items:center; font-size:12px; font-weight:600; letter-spacing:.42em; color: var(--muted); margin-bottom: 18px; }
+.kicker::before { content:""; width:24px; height:1px; background: var(--accent); display:inline-block; margin-right: 12px; }
+h1 { font-family: var(--serif); font-size: clamp(44px, 6.6vw, 78px); font-weight: 600; line-height: 1.08; letter-spacing: .06em; }
+h1 .thin { font-weight: 300; color: var(--ink-soft); }
+.masthead-meta { display:flex; flex-direction:column; gap:8px; align-items:flex-start; padding-bottom: 8px; }
+.meta-chip { border:none; background:none; padding:0; font-size: 13px; font-weight: 500; letter-spacing:.04em; color: var(--muted); box-shadow:none; }
+.meta-chip.hot { color: var(--ink); font-weight: 600; }
+.deco { display:none; }
+
+/* ===== 板块标题 ===== */
+.section { margin-top: 72px; }
+.sec-head { display:flex; align-items:baseline; gap:18px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.sec-no { font-family: var(--serif); font-size:16px; font-weight:600; color: var(--accent); letter-spacing:.08em; }
+.sec-title { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 34px); font-weight:600; letter-spacing:.06em; color: var(--ink); }
+.sec-en { font-size:11px; font-weight:600; letter-spacing:.28em; color: var(--muted); text-transform:uppercase; margin-left:auto; }
+
+/* ===== Trending 卡片 ===== */
+.tcard { display:flex; gap:0; background: transparent; border-bottom: 1px solid var(--line); padding: 24px 0; transition: background .15s ease; }
+.tcard:hover { background: #FBFAF8; }
+.tcard-rank { flex: 0 0 74px; display:flex; align-items:flex-start; justify-content:flex-start; font-family: var(--serif); font-size: 26px; font-weight: 500; color: #C9C4BA; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.tcard-body { padding-right: 8px; flex:1; min-width:0; }
+.tcard-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+.tcard-name { font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing:.01em; }
+.tcard-name:hover { color: var(--accent); }
+.tcard-sum { font-size: 14.5px; line-height: 1.85; color: var(--ink-soft); margin-bottom: 12px; max-width: 80ch; }
+.tcard-meta { display:flex; gap:8px; flex-wrap:wrap; }
+.chip { display:inline-block; font-size:11.5px; font-weight:500; padding:3px 9px; border:1px solid var(--line); color: var(--muted); background:#FCFBF9; letter-spacing:.02em; }
+.chip-lang { background: var(--accent-soft); border-color: transparent; color: #7A5C43; }
+.chip-star { background: transparent; border-color: transparent; color: var(--ink-soft); }
+.chip-today { background: transparent; border-color: #E3D5C8; color: var(--accent); }
+.chip-plain { background: transparent; }
+
+/* ===== 论文 / 快讯卡片 ===== */
+.grid { display:grid; gap:18px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.pcard { display:block; background: var(--paper); border: 1px solid var(--line); padding: 26px 24px; transition: border-color .15s ease, background .15s ease; }
+.pcard:hover { border-color: #D8D2C6; background: #FCFBF9; }
+.ptag { display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.22em; padding:0; margin-bottom:14px; background:none; color: var(--muted); }
+.ptag.red { background:none; color: var(--muted); }
+.ptag.dark { background:none; color: var(--muted); }
+.pcard h3 { font-family: var(--serif); font-size:17px; font-weight:600; line-height:1.6; margin-bottom:10px; letter-spacing:.02em; }
+.pcard p { font-size:13.5px; line-height:1.8; color: var(--ink-soft); }
+.pcard .src { display:block; margin-top:16px; font-size:10.5px; font-weight:500; letter-spacing:.16em; color:#B3AEA4; }
+
+/* ===== 语音算法 / ASR ===== */
+.ameta { display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:10.5px; font-weight:500; letter-spacing:.16em; color:#B3AEA4; }
+.ameta .badge { display:inline-block; font-size:10px; font-weight:600; letter-spacing:.2em; padding:2px 7px; color: var(--accent); border:1px solid #E3D5C8; }
+.ameta .badge.audio { color: var(--muted); border-color: var(--line); }
+.acard h3 { margin-top:0; }
+
+/* ===== 页脚 ===== */
+.footer { margin-top: 88px; background: var(--paper); border-top: 1px solid var(--line); color: var(--ink); }
+.footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; padding: 38px 0; flex-wrap:wrap; }
+.footer .big { font-family: var(--serif); font-size:20px; font-weight:600; letter-spacing:.08em; }
+.footer .small { font-size:12px; color: var(--muted); line-height:1.9; }
+.footer .red { color: var(--accent); }
+
+@media (max-width: 860px) {
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .masthead-inner { flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 40px; padding-bottom: 28px; }
+  .masthead-meta { padding-bottom: 0; }
+  .meta-chip { max-width: 100%; overflow-wrap: anywhere; }
+}
+@media (max-width: 600px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .tcard-rank { flex-basis: 60px; font-size: 28px; }
+  .masthead-inner { padding-top: 30px; padding-bottom: 26px; }
+}
+@media print {
+  .tcard, .pcard { box-shadow:none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top"></div>
+  <div class="wrap masthead-inner">
+    <div>
+      <div class="kicker">DAILY BRIEFING</div>
+      <h1>AI 每日<span class="thin">早报</span></h1>
+    </div>
+    <div class="masthead-meta">
+      <span class="meta-chip hot">2026-12-15 · 星期二</span>
+      <span class="meta-chip">生成时间 00:47 (北京时间)</span>
+      <span class="meta-chip">GitHub · HuggingFace · arXiv · HackerNews</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2 class="sec-title">GitHub 热门项目</h2>
+      <span class="sec-en">Trending Top 10</span>
+    </div>
+    <article class="tcard"><div class="tcard-rank">01</div><div class="tcard-body"><div class="tcard-head"><a class="tcard-name" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">heygen-com/hyperframes</a></div><p class="tcard-sum">开源 AI 视频编辑器：编辑您自己的素材，或者使用 Claude Code、Codex 或免费的 Studio 应用程序创建和重新制作任何视频。编写 HTML，渲染 MP4。作者：HeyGen。</p><div class="tcard-meta"><span class="chip chip-lang">TypeScript</span><span class="chip chip-star">★ 103,464</span><span class="chip chip-today">今日 +2,731</span></div></div></article>
+<article class="tcard"><div class="tcard-rank">02</div><div class="tcard-body"><div class="tcard-head"><a class="tcard-name" href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></div><p class="tcard-sum">免费的本地插件，可将工具输出保留在编码代理的上下文窗口之外。沙箱和 SQLite FTS5 搜索，上下文字节数减少 99%。可与 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 和另外 4 个代理配合使用。零遥测。</p><div class="tcard-meta"><span class="chip chip-lang">JavaScript</span><span class="chip chip-star">★ 40,076</span><span class="chip chip-today">今日 +1,524</span></div></div></article>
+<article class="tcard"><div class="tcard-rank">03</div><div class="tcard-body"><div class="tcard-head"><a class="tcard-name" href="https://github.com/abhinavxd/libredesk" target="_blank" rel="noopener">abhinavxd/libredesk</a></div><p class="tcard-sum">单个二进制文件中的开源、自托管客户支持台。 Intercom、Zendesk、Chatwoot 的轻量级替代品。</p><div class="tcard-meta"><span class="chip chip-lang">Go</span><span class="chip chip-star">★ 4,761</span><span class="chip chip-today">今日 +773</span></div></div></article>
+<article class="tcard"><div class="tcard-rank">04</div><div class="tcard-body"><div class="tcard-head"><a class="tcard-name" href="https://github.com/horizon-rust/horizon" target="_blank" rel="noopener">horizon-rust/horizon</a></div><p class="tcard-sum">Minecraft 26.3 用 Rust 重写。</p><div class="tcard-meta"><span class="chip chip-lang">Rust</span><span class="chip chip-star">★ 12,556</span><span class="chip chip-today">今日 +131</span></div></div></article>
+<article class="tcard"><div class="tcard-rank">05</div><div class="tcard-body"><div class="tcard-head"><a class="tcard-name" href="https://github.com/openai/skills" target="_blank" rel="noopener">openai/skills</a></div><p class="tcard-sum">法典技能目录</p><div class="tcard-meta"><span class="chip chip-lang">Python</span><span class="chip chip-star">★ 29,740</span><span class="chip chip-today">今日 +99</span></div></div></article>
+<article class="tcard"><div class="tcard-rank">06</div><div class="tcard-body"><div class="tcard-head"><a class="tcard-name" href="https://github.com/Alishahryar1/free-claude-code" target="_blank" rel="noopener">Alishahryar1/free-claude-code</a></div><p class="tcard-sum">从您的终端、应用程序、IDE 或手机免费使用 Claude Code、Codex、Antigravity、VSCode、Pi 和 OpenCode（以及其他 6 个工具）（1.3B+ 免费代币），现在可以从具有本机浏览器会话（多工具 + 多模型）的浏览器（如 OpenClaw）（支持语音 + ToS 友好）使用</p><div class="tcard-meta"><span class="chip chip-lang">Python</span><span class="chip chip-star">★ 79,815</span><span class="chip chip-today">今日 +500</span></div></div></article>
+<article class="tcard"><div class="tcard-rank">07</div><div class="tcard-body"><div class="tcard-head"><a class="tcard-name" href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener">twobirdsfly/Hentai-Park</a></div><p class="tcard-sum">跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls</p><div class="tcard-meta"><span class="chip chip-lang">TypeScript</span><span class="chip chip-star">★ 14,667</span><span class="chip chip-today">今日 +3,388</span></div></div></article>
+<article class="tcard"><div class="tcard-rank">08</div><div class="tcard-body"><div class="tcard-head"><a class="tcard-name" href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">AlexsJones/llmfit</a></div><p class="tcard-sum">数百个模型和提供商。一个命令即可查找您的硬件上运行的内容。</p><div class="tcard-meta"><span class="chip chip-lang">Rust</span><span class="chip chip-star">★ 40,632</span><span class="chip chip-today">今日 +553</span></div></div></article>
+<article class="tcard"><div class="tcard-rank">09</div><div class="tcard-body"><div class="tcard-head"><a class="tcard-name" href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">KeygraphHQ/shannon</a></div><p class="tcard-sum">Shannon 是一位针对 Web 应用程序和 API 的 AI 渗透测试人员。它会分析您的源代码，识别攻击向量，并执行真正的漏洞利用，以在漏洞到达生产环境之前证明它们。</p><div class="tcard-meta"><span class="chip chip-lang">TypeScript</span><span class="chip chip-star">★ 53,899</span><span class="chip chip-today">今日 +672</span></div></div></article>
+<article class="tcard"><div class="tcard-rank">10</div><div class="tcard-body"><div class="tcard-head"><a class="tcard-name" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">NousResearch/hermes-agent</a></div><p class="tcard-sum">与您共同成长的代理商</p><div class="tcard-meta"><span class="chip chip-lang">Python</span><span class="chip chip-star">★ 272,116</span><span class="chip chip-today">今日 +676</span></div></div></article>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2 class="sec-title">HuggingFace 每日论文</h2>
+      <span class="sec-en">Daily Papers</span>
+    </div>
+    <div class="grid grid-3">
+      <a class="pcard" href="https://huggingface.co/papers/2612.16318" target="_blank" rel="noopener"><span class="ptag">PAPER</span><h3>LingSante-3.1-flash：推动医学智能的前沿</h3><p></p><span class="src">HUGGINGFACE.CO</span></a>
+<a class="pcard" href="https://huggingface.co/papers/2612.17072" target="_blank" rel="noopener"><span class="ptag">PAPER</span><h3>从我的机器人到你的机器人：将本地经验转化为可转移的机器人技能</h3><p></p><span class="src">HUGGINGFACE.CO</span></a>
+<a class="pcard" href="https://huggingface.co/papers/2612.18627" target="_blank" rel="noopener"><span class="ptag">PAPER</span><h3>Lento 1.0：通过最小完整接口解锁实时多面手机器人使用代理</h3><p></p><span class="src">HUGGINGFACE.CO</span></a>
+<a class="pcard" href="https://huggingface.co/papers/2612.17541" target="_blank" rel="noopener"><span class="ptag">PAPER</span><h3>非受控合作伙伴时间转移下的基准测试和改进机器人策略</h3><p></p><span class="src">HUGGINGFACE.CO</span></a>
+<a class="pcard" href="https://huggingface.co/papers/2612.18985" target="_blank" rel="noopener"><span class="ptag">PAPER</span><h3>作为通用机器人数据平台的动作条件视频世界模型</h3><p></p><span class="src">HUGGINGFACE.CO</span></a>
+<a class="pcard" href="https://huggingface.co/papers/2612.10413" target="_blank" rel="noopener"><span class="ptag">PAPER</span><h3>SuperArt：具有一致超二次曲面的铰接对象分解</h3><p></p><span class="src">HUGGINGFACE.CO</span></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 class="sec-title">语音算法 · ASR 前沿</h2>
+      <span class="sec-en">Speech &amp; Audio</span>
+    </div>
+    <div class="grid grid-3">
+      <a class="pcard acard" href="https://arxiv.org/abs/2603.24549" target="_blank" rel="noopener"><span class="ameta"><i class="badge">ASR</i><span>ARXIV</span><span>12-14</span></span><h3>纽卡斯尔英语自动语音识别偏差的社会语言学分析</h3><p>自动语音识别（自动语音识别）系统广泛应用于日常通信、教育、医疗保健和工业领域，但其性能在不同说话者之间仍然参差不齐，特别是当方言变化较多时</p><span class="src">ARXIV</span></a>
+      <a class="pcard acard" href="https://arxiv.org/abs/2609.20839" target="_blank" rel="noopener"><span class="ameta"><i class="badge">ASR</i><span>ARXIV</span><span>12-14</span></span><h3>PECT：视觉语音识别中音素到文本重建的渐进式错误课程培训</h3><p>以音素为中心的视觉语音识别（VSR）根据中间音素预测重建句子，使重建性能取决于音素到文本模型处理错误的能力</p><span class="src">ARXIV</span></a>
+      <a class="pcard acard" href="https://arxiv.org/abs/2612.18817" target="_blank" rel="noopener"><span class="ameta"><i class="badge">ASR</i><span>ARXIV</span><span>12-14</span></span><h3>稀疏语音表示的任务性能差异</h3><p>由于自监督学习（SSL）训练模型的突出特性，学习对各种下游任务有用的语音表示受到了相当多的关注。</p><span class="src">ARXIV</span></a>
+      <a class="pcard acard" href="https://arxiv.org/abs/2612.18324" target="_blank" rel="noopener"><span class="ameta"><i class="badge">ASR</i><span>ARXIV</span><span>12-14</span></span><h3>WaveRL：大型音频语言模型中表达性语音蒸馏的强化学习</h3><p>大型音频语言模型 (LALM) 不仅必须生成语义上正确的响应，还必须生成自然、适当且富有表现力的语音。</p><span class="src">ARXIV</span></a>
+      <a class="pcard acard" href="https://arxiv.org/abs/2612.18572" target="_blank" rel="noopener"><span class="ameta"><i class="badge">ASR</i><span>ARXIV</span><span>12-14</span></span><h3>用于基于 CTC 的语音和文本识别的认证帧修剪</h3><p>在使用联结时间分类（CTC）的语音和文本识别中，解码器可以重复读取相同的帧概率以搜索不同的关键字或对来自不同词典的单词进行评分。</p><span class="src">ARXIV</span></a>
+      <a class="pcard acard" href="https://arxiv.org/abs/2612.18764" target="_blank" rel="noopener"><span class="ameta"><i class="badge">ASR</i><span>ARXIV</span><span>12-14</span></span><h3>用于不可缓存内存物联网微控制器上的流式关键字识别和插入的算法-架构-前端协同设计</h3><p>尽管当长上下文模型溢出到不可缓存的外部 PSRAM 内部密封时，尽管离线精度很高，但物联网微控制器上的连续流关键字识别 (KWS) 和全双工打断仍然具有挑战性</p><span class="src">ARXIV</span></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2 class="sec-title">AI / 技术快讯</h2>
+      <span class="sec-en">HackerNews Digest</span>
+    </div>
+    <div class="grid grid-2">
+      <a class="pcard" href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener"><span class="ptag red">AI</span><h3>DeepSeek-v4.1-Flash-1214</h3><p></p><span class="src">NEWS.YCOMBINATOR.COM</span></a>
+<a class="pcard" href="https://news.ycombinator.com/item?id=50890747" target="_blank" rel="noopener"><span class="ptag red">AI</span><h3>问 HN：您如何应对人工智能焦虑？</h3><p></p><span class="src">NEWS.YCOMBINATOR.COM</span></a>
+<a class="pcard" href="https://www.designboom.com/technology/radio-ga-ga-smartphone-screens-analog-dials-e-ink-display-ai-audio/" target="_blank" rel="noopener"><span class="ptag red">AI</span><h3>Radio ga ga 用模拟表盘和电子墨水显示屏取代屏幕，实现 AI 音频</h3><p></p><span class="src">NEWS.YCOMBINATOR.COM</span></a>
+<a class="pcard" href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214" target="_blank" rel="noopener"><span class="ptag red">AI</span><h3>DeepSeek v4.1 使用一小时后 Flash 1214</h3><p></p><span class="src">NEWS.YCOMBINATOR.COM</span></a>
+<a class="pcard" href="https://aneeshers.github.io/live-imitation/" target="_blank" rel="noopener"><span class="ptag red">AI</span><h3>实时模仿：机器人在几分钟内学习</h3><p></p><span class="src">NEWS.YCOMBINATOR.COM</span></a>
+<a class="pcard" href="https://www.newyorker.com/news/annals-of-money/ai-wealth-is-already-transforming-philanthropy" target="_blank" rel="noopener"><span class="ptag red">AI</span><h3>人工智能财富正在改变慈善事业</h3><p></p><span class="src">NEWS.YCOMBINATOR.COM</span></a>
+<a class="pcard" href="https://github.com/rafaelfranca/rails-formal" target="_blank" rel="noopener"><span class="ptag red">AI</span><h3>Rails-formal：Ruby on Rails 中并发设计的 TLA+ 模型</h3><p></p><span class="src">NEWS.YCOMBINATOR.COM</span></a>
+<a class="pcard" href="https://bugsingrass.substack.com/p/some-things-i-noticed-taing" target="_blank" rel="noopener"><span class="ptag red">AI</span><h3>强迫人们形成模型</h3><p></p><span class="src">NEWS.YCOMBINATOR.COM</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="big">AI 每日早报 <span class="red">●</span></div>
+      <div class="small">自动化生成 · 每日 10:00 前后自动更新 · 摘要由开源模型生成</div>
+    </div>
+    <div class="small">数据源: GitHub Trending / HuggingFace Papers / arXiv cs.SD·eess.AS / HackerNews<br>2026-12-15 · 星期二</div>
+  </div>
+</footer>
+
+</body>
+</html>
