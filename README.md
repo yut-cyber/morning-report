@@ -91,3 +91,7 @@ GitHub Actions cron (UTC 02:00 = 北京 10:00)
 ## 安全
 
 所有密钥只放 GitHub Secrets，不入代码库。怀疑泄露时去 OpenRouter / pushplus 重置后更新 Secrets 即可。
+
+## License
+
+[MIT](LICENSE) © 2026 田宇 (yut-cyber)
