@@ -1,6 +1,19 @@
+<p align="center">
+  <img src="assets/banner.webp" alt="AI 每日早报 — GitHub 热门 · HuggingFace 论文 · ASR 前沿" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/yut-cyber/morning-report/actions/workflows/daily.yml"><img src="https://github.com/yut-cyber/morning-report/actions/workflows/daily.yml/badge.svg" alt="Daily Morning Report"></a>
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/GitHub%20Pages-在线看板-4c86c5" alt="GitHub Pages">
+  <img src="https://img.shields.io/badge/成本-全程免费-green" alt="全程免费">
+</p>
+
 # AI 每日早报
 
 每天北京时间 **10:00** 自动生成一份「AI 每日早报」：网页看板 + 微信推送，全程免费、无人值守。
+
+**📰 在线看板：[yut-cyber.github.io/morning-report](https://yut-cyber.github.io/morning-report/)**（含历史归档）
 
 ## 它能做什么
 
