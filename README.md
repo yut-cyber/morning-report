@@ -16,6 +16,12 @@
 - **📰 只看早报**：[在线看板 yut-cyber.github.io/morning-report](https://yut-cyber.github.io/morning-report/)（含历史归档）
 - **🛠️ 部署自己的**：[快速开始](#快速开始)（本地试用不用配任何 key）
 
+<p align="center">
+  <img src="assets/board.png" alt="AI 每日早报看板" width="100%">
+  <br>
+  <sub>在线看板（每日更新）</sub>
+</p>
+
 ## 它能做什么
 
 | 数据源 | 内容 | 数量 |
